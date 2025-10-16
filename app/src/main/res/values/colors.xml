@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark Mode Base Colors -->
+    <color name="primary_black">#000000</color>
+    <color name="navy_blue">#1A237E</color>
+    <color name="dark_navy">#0D1B69</color>
+    
+    <!-- Accent Colors -->
+    <color name="gold_accent">#FFD700</color>
+    <color name="deep_red">#B71C1C</color>
+    <color name="light_gold">#FFF176</color>
+    
+    <!-- Surface Colors -->
+    <color name="surface_dark">#121212</color>
+    <color name="surface_variant">#1E1E1E</color>
+    <color name="card_background">#2A2A2A</color>
+    
+    <!-- Text Colors -->
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#B0B0B0</color>
+    <color name="text_hint">#757575</color>
+    
+    <!-- Status Colors -->
+    <color name="success_green">#4CAF50</color>
+    <color name="warning_orange">#FF9800</color>
+    <color name="error_red">#F44336</color>
+    
+    <!-- Transparent Overlays -->
+    <color name="overlay_dark">#80000000</color>
+    <color name="ripple_gold">#33FFD700</color>
+</resources>

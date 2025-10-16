@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GVM Virtual Mentor</string>
+    <string name="welcome_title">Welcome to Your Virtual Mentor</string>
+    <string name="welcome_subtitle">Upload a PDF or create a roadmap to get personalized learning insights</string>
+    <string name="pdf_upload_title">Upload PDF Document</string>
+    <string name="pdf_upload_subtitle">Select a PDF file to analyze and generate personalized learning content</string>
+    <string name="roadmap_title">Create Learning Roadmap</string>
+    <string name="roadmap_subtitle">Enter your learning goals or topics to generate a personalized roadmap</string>
+    <string name="choose_pdf">Choose PDF File</string>
+    <string name="analyze_pdf">Analyze PDF</string>
+    <string name="generate_roadmap">Generate Roadmap</string>
+    <string name="submit_quiz">Submit Quiz</string>
+    <string name="analysis_results">Analysis Results</string>
+    <string name="knowledge_quiz">Knowledge Quiz</string>
+    <string name="performance_report">Performance Report</string>
+    <string name="processing">Processing...</string>
+    <string name="analyzing_pdf">Analyzing PDF...</string>
+    <string name="generating_roadmap">Generating roadmap...</string>
+    <string name="generating_quiz">Generating quiz...</string>
+    <string name="roadmap_hint">Enter your learning goals...</string>
+    <string name="character_counter">%1$d / %2$d characters</string>
+</resources>

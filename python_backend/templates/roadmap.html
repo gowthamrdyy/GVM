@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+
+{% block title %}Learning Roadmap - GVM Virtual Mentor{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="row">
+        <div class="col-lg-8 mx-auto text-center">
+            <h1 class="display-5 mb-4">
+                <i class="fas fa-route me-3" style="color: var(--gold-accent);"></i>
+                Create Your Learning Roadmap
+            </h1>
+            <p class="lead mb-5">Tell us what you want to learn, and our AI will create a personalized, structured learning path just for you.</p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="card">
+            <div class="card-header text-center">
+                <h3><i class="fas fa-lightbulb me-2"></i>Describe Your Learning Goals</h3>
+            </div>
+            <div class="card-body">
+                <form action="{{ url_for('roadmap') }}" method="post" id="roadmapForm">
+                    <div class="mb-4">
+                        <label for="learning_goals" class="form-label">
+                            <i class="fas fa-target me-2"></i>What do you want to learn?
+                        </label>
+                        <textarea class="form-control" id="learning_goals" name="learning_goals" 
+                                rows="6" required maxlength="1000"
+                                placeholder="Example: I want to learn Android app development from beginner to advanced level, including UI design, database integration, and publishing to Google Play Store."></textarea>
+                        <div class="form-text text-light">
+                            <span id="charCount">0</span> / 1000 characters
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label">
+                            <i class="fas fa-clock me-2"></i>Preferred Learning Timeline
+                        </label>
+                        <select class="form-select" name="timeline">
+                            <option value="flexible">Flexible timeline</option>
+                            <option value="1-3 months">1-3 months</option>
+                            <option value="3-6 months">3-6 months</option>
+                            <option value="6-12 months">6-12 months</option>
+                            <option value="1+ years">1+ years</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label">
+                            <i class="fas fa-user me-2"></i>Current Experience Level
+                        </label>
+                        <select class="form-select" name="experience">
+                            <option value="beginner">Complete Beginner</option>
+                            <option value="some">Some Experience</option>
+                            <option value="intermediate">Intermediate</option>
+                            <option value="advanced">Advanced</option>
+                        </select>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg" id="generateBtn">
+                            <i class="fas fa-magic me-2"></i>
+                            Generate My Learning Roadmap
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-lg-4">
+        <div class="text-center">
+            <div class="feature-icon">
+                <i class="fas fa-map-marked-alt"></i>
+            </div>
+            <h4>Structured Path</h4>
+            <p class="text-secondary">Get a clear, step-by-step learning path tailored to your goals and experience level.</p>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="text-center">
+            <div class="feature-icon">
+                <i class="fas fa-book-open"></i>
+            </div>
+            <h4>Resource Recommendations</h4>
+            <p class="text-secondary">Receive curated recommendations for books, courses, and materials for each learning phase.</p>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="text-center">
+            <div class="feature-icon">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <h4>Milestone Tracking</h4>
+            <p class="text-secondary">Clear milestones and assessments to measure your progress and celebrate achievements.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Loading Modal -->
+<div class="modal fade" id="loadingModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="background: var(--navy-blue); border: 1px solid var(--gold-accent);">
+            <div class="modal-body text-center py-5">
+                <div class="spinner-border text-warning mb-3" role="status" style="width: 3rem; height: 3rem;">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <h5>Creating your personalized roadmap...</h5>
+                <p class="text-secondary mb-0">Our AI is analyzing your goals and crafting the perfect learning path.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Character counter
+const textarea = document.getElementById('learning_goals');
+const charCount = document.getElementById('charCount');
+
+textarea.addEventListener('input', function() {
+    const count = this.value.length;
+    charCount.textContent = count;
+    
+    if (count > 900) {
+        charCount.style.color = '#dc3545';
+    } else if (count > 700) {
+        charCount.style.color = '#ffc107';
+    } else {
+        charCount.style.color = '#6c757d';
+    }
+});
+
+// Form submission
+document.getElementById('roadmapForm').addEventListener('submit', function(e) {
+    const textarea = document.getElementById('learning_goals');
+    const generateBtn = document.getElementById('generateBtn');
+    
+    if (textarea.value.trim().length < 10) {
+        e.preventDefault();
+        alert('Please provide more details about your learning goals (at least 10 characters).');
+        return;
+    }
+    
+    // Show loading modal
+    const loadingModal = new bootstrap.Modal(document.getElementById('loadingModal'));
+    loadingModal.show();
+    
+    // Disable button
+    generateBtn.disabled = true;
+    generateBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Generating...';
+});
+
+// Sample goals for inspiration
+const sampleGoals = [
+    "Learn Python programming for data science and machine learning applications",
+    "Master web development with HTML, CSS, JavaScript, and React framework",
+    "Understand digital marketing strategies including SEO, social media, and content marketing",
+    "Learn graphic design principles and tools like Photoshop and Illustrator",
+    "Study cybersecurity fundamentals and ethical hacking techniques"
+];
+
+// Add sample goal on click
+function addSampleGoal() {
+    const randomGoal = sampleGoals[Math.floor(Math.random() * sampleGoals.length)];
+    document.getElementById('learning_goals').value = randomGoal;
+    textarea.dispatchEvent(new Event('input'));
+}
+
+// Add sample button (you can add this to the template if desired)
+</script>
+{% endblock %}

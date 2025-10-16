@@ -1,0 +1,18 @@
+[
+    {
+        "merged": "com.gvm.virtualmentor.app-mergeDebugResources-36:/layout/activity_main.xml",
+        "source": "com.gvm.virtualmentor.app-main-39:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.gvm.virtualmentor.app-mergeDebugResources-36:/layout/item_quiz_question.xml",
+        "source": "com.gvm.virtualmentor.app-main-39:/layout/item_quiz_question.xml"
+    },
+    {
+        "merged": "com.gvm.virtualmentor.app-mergeDebugResources-36:/layout/fragment_pdf_upload.xml",
+        "source": "com.gvm.virtualmentor.app-main-39:/layout/fragment_pdf_upload.xml"
+    },
+    {
+        "merged": "com.gvm.virtualmentor.app-mergeDebugResources-36:/layout/fragment_roadmap_text.xml",
+        "source": "com.gvm.virtualmentor.app-main-39:/layout/fragment_roadmap_text.xml"
+    }
+]

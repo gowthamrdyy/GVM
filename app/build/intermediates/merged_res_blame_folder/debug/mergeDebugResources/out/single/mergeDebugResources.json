@@ -1,0 +1,74 @@
+[
+    {
+        "merged": "com.gvm.virtualmentor.app-debug-37:/drawable_ic_pdf.xml.flat",
+        "source": "com.gvm.virtualmentor.app-main-39:/drawable/ic_pdf.xml"
+    },
+    {
+        "merged": "com.gvm.virtualmentor.app-debug-37:/drawable_ic_text.xml.flat",
+        "source": "com.gvm.virtualmentor.app-main-39:/drawable/ic_text.xml"
+    },
+    {
+        "merged": "com.gvm.virtualmentor.app-debug-37:/drawable_ic_launcher_background.xml.flat",
+        "source": "com.gvm.virtualmentor.app-main-39:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "com.gvm.virtualmentor.app-debug-37:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.gvm.virtualmentor.app-main-39:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.gvm.virtualmentor.app-debug-37:/layout_fragment_pdf_upload.xml.flat",
+        "source": "com.gvm.virtualmentor.app-main-39:/layout/fragment_pdf_upload.xml"
+    },
+    {
+        "merged": "com.gvm.virtualmentor.app-debug-37:/xml_backup_rules.xml.flat",
+        "source": "com.gvm.virtualmentor.app-main-39:/xml/backup_rules.xml"
+    },
+    {
+        "merged": "com.gvm.virtualmentor.app-debug-37:/drawable_ic_arrow_forward.xml.flat",
+        "source": "com.gvm.virtualmentor.app-main-39:/drawable/ic_arrow_forward.xml"
+    },
+    {
+        "merged": "com.gvm.virtualmentor.app-debug-37:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.gvm.virtualmentor.app-main-39:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.gvm.virtualmentor.app-debug-37:/xml_file_paths.xml.flat",
+        "source": "com.gvm.virtualmentor.app-main-39:/xml/file_paths.xml"
+    },
+    {
+        "merged": "com.gvm.virtualmentor.app-debug-37:/layout_item_quiz_question.xml.flat",
+        "source": "com.gvm.virtualmentor.app-main-39:/layout/item_quiz_question.xml"
+    },
+    {
+        "merged": "com.gvm.virtualmentor.app-debug-37:/layout_activity_main.xml.flat",
+        "source": "com.gvm.virtualmentor.app-main-39:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.gvm.virtualmentor.app-debug-37:/drawable_ic_arrow_back.xml.flat",
+        "source": "com.gvm.virtualmentor.app-main-39:/drawable/ic_arrow_back.xml"
+    },
+    {
+        "merged": "com.gvm.virtualmentor.app-debug-37:/layout_fragment_roadmap_text.xml.flat",
+        "source": "com.gvm.virtualmentor.app-main-39:/layout/fragment_roadmap_text.xml"
+    },
+    {
+        "merged": "com.gvm.virtualmentor.app-debug-37:/drawable_ic_upload.xml.flat",
+        "source": "com.gvm.virtualmentor.app-main-39:/drawable/ic_upload.xml"
+    },
+    {
+        "merged": "com.gvm.virtualmentor.app-debug-37:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.gvm.virtualmentor.app-main-39:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.gvm.virtualmentor.app-debug-37:/drawable_rounded_background.xml.flat",
+        "source": "com.gvm.virtualmentor.app-main-39:/drawable/rounded_background.xml"
+    },
+    {
+        "merged": "com.gvm.virtualmentor.app-debug-37:/xml_data_extraction_rules.xml.flat",
+        "source": "com.gvm.virtualmentor.app-main-39:/xml/data_extraction_rules.xml"
+    },
+    {
+        "merged": "com.gvm.virtualmentor.app-debug-37:/drawable_ic_roadmap.xml.flat",
+        "source": "com.gvm.virtualmentor.app-main-39:/drawable/ic_roadmap.xml"
+    }
+]

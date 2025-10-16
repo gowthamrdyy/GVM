@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "699513891951",
+    "project_id": "gvm-10bf6",
+    "storage_bucket": "gvm-10bf6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:699513891951:android:0c1be8d8559b1fea3eb19a",
+        "android_client_info": {
+          "package_name": "com.gvm.virtualmentor"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDnI89k_XYl5QRtkjwbuF04l8t3d_1tBSA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

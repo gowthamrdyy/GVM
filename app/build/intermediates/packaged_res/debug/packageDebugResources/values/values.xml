@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="card_background">#2A2A2A</color>
+    <color name="dark_navy">#0D1B69</color>
+    <color name="deep_red">#B71C1C</color>
+    <color name="error_red">#F44336</color>
+    <color name="gold_accent">#FFD700</color>
+    <color name="light_gold">#FFF176</color>
+    <color name="navy_blue">#1A237E</color>
+    <color name="overlay_dark">#80000000</color>
+    <color name="primary_black">#000000</color>
+    <color name="ripple_gold">#33FFD700</color>
+    <color name="success_green">#4CAF50</color>
+    <color name="surface_dark">#121212</color>
+    <color name="surface_variant">#1E1E1E</color>
+    <color name="text_hint">#757575</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#B0B0B0</color>
+    <color name="warning_orange">#FF9800</color>
+    <string name="analysis_results">Analysis Results</string>
+    <string name="analyze_pdf">Analyze PDF</string>
+    <string name="analyzing_pdf">Analyzing PDF...</string>
+    <string name="app_name">GVM Virtual Mentor</string>
+    <string name="character_counter">%1$d / %2$d characters</string>
+    <string name="choose_pdf">Choose PDF File</string>
+    <string name="gcm_defaultSenderId" translatable="false">699513891951</string>
+    <string name="generate_roadmap">Generate Roadmap</string>
+    <string name="generating_quiz">Generating quiz...</string>
+    <string name="generating_roadmap">Generating roadmap...</string>
+    <string name="google_api_key" translatable="false">AIzaSyDnI89k_XYl5QRtkjwbuF04l8t3d_1tBSA</string>
+    <string name="google_app_id" translatable="false">1:699513891951:android:0c1be8d8559b1fea3eb19a</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyDnI89k_XYl5QRtkjwbuF04l8t3d_1tBSA</string>
+    <string name="google_storage_bucket" translatable="false">gvm-10bf6.firebasestorage.app</string>
+    <string name="knowledge_quiz">Knowledge Quiz</string>
+    <string name="pdf_upload_subtitle">Select a PDF file to analyze and generate personalized learning content</string>
+    <string name="pdf_upload_title">Upload PDF Document</string>
+    <string name="performance_report">Performance Report</string>
+    <string name="processing">Processing...</string>
+    <string name="project_id" translatable="false">gvm-10bf6</string>
+    <string name="roadmap_hint">Enter your learning goals...</string>
+    <string name="roadmap_subtitle">Enter your learning goals or topics to generate a personalized roadmap</string>
+    <string name="roadmap_title">Create Learning Roadmap</string>
+    <string name="submit_quiz">Submit Quiz</string>
+    <string name="welcome_subtitle">Upload a PDF or create a roadmap to get personalized learning insights</string>
+    <string name="welcome_title">Welcome to Your Virtual Mentor</string>
+    <style name="GoldButton" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/gold_accent</item>
+        <item name="android:textColor">@color/primary_black</item>
+        <item name="android:textStyle">bold</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="rippleColor">@color/ripple_gold</item>
+    </style>
+    <style name="NavyCardView" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@color/navy_blue</item>
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">8dp</item>
+    </style>
+    <style name="Theme.GVMVirtualMentor" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/navy_blue</item>
+        <item name="colorPrimaryVariant">@color/dark_navy</item>
+        <item name="colorOnPrimary">@color/text_primary</item>
+        
+        <item name="colorSecondary">@color/gold_accent</item>
+        <item name="colorSecondaryVariant">@color/light_gold</item>
+        <item name="colorOnSecondary">@color/primary_black</item>
+        
+        <item name="colorError">@color/deep_red</item>
+        <item name="colorOnError">@color/text_primary</item>
+        
+        <item name="colorSurface">@color/surface_dark</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        
+        <item name="android:colorBackground">@color/primary_black</item>
+        <item name="colorOnBackground">@color/text_primary</item>
+        
+        <item name="android:statusBarColor">@color/primary_black</item>
+        <item name="android:navigationBarColor">@color/primary_black</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <style name="Theme.GVMVirtualMentor.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+</resources>

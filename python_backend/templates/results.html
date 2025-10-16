@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+
+{% block title %}Analysis Results - GVM Virtual Mentor{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="fas fa-chart-line me-2"></i>Analysis Results</h2>
+            <a href="{{ url_for('index') }}" class="btn btn-outline-light">
+                <i class="fas fa-plus me-2"></i>Analyze Another PDF
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h4><i class="fas fa-file-pdf me-2"></i>{{ filename }}</h4>
+            </div>
+            <div class="card-body">
+                <div class="analysis-content">
+                    <h5 class="text-warning mb-3">
+                        <i class="fas fa-lightbulb me-2"></i>AI Analysis Summary
+                    </h5>
+                    <div class="analysis-text">
+                        {{ analysis|replace('\n', '<br>')|safe }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-info-circle me-2"></i>Document Info</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Filename:</strong> {{ filename }}</p>
+                <p><strong>Processed:</strong> {{ moment().format('MMMM Do YYYY, h:mm a') }}</p>
+                <p><strong>Status:</strong> <span class="badge bg-success">Complete</span></p>
+                
+                <hr>
+                
+                <div class="d-grid gap-2">
+                    <button class="btn btn-primary" onclick="scrollToQuiz()">
+                        <i class="fas fa-question-circle me-2"></i>Take Quiz
+                    </button>
+                    <button class="btn btn-outline-light" onclick="downloadResults()">
+                        <i class="fas fa-download me-2"></i>Download Results
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if quiz and quiz.questions %}
+<div class="row mt-5" id="quizSection">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h4><i class="fas fa-question-circle me-2"></i>Knowledge Quiz</h4>
+                <p class="mb-0 text-secondary">Test your understanding of the analyzed content</p>
+            </div>
+            <div class="card-body">
+                <form id="quizForm">
+                    {% for question in quiz.questions %}
+                    <div class="quiz-question">
+                        <h6 class="text-warning">Question {{ loop.index }}</h6>
+                        <p class="mb-3">{{ question.question }}</p>
+                        
+                        {% for option in question.options %}
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" 
+                                   name="question{{ loop.index0 }}" 
+                                   id="q{{ loop.index0 }}_{{ loop.index0 }}"
+                                   value="{{ option }}">
+                            <label class="form-check-label" for="q{{ loop.index0 }}_{{ loop.index0 }}">
+                                {{ option }}
+                            </label>
+                        </div>
+                        {% endfor %}
+                        
+                        <div class="explanation mt-3" id="explanation{{ loop.index0 }}" style="display: none;">
+                            <div class="alert alert-info">
+                                <strong>Correct Answer:</strong> {{ question.correctAnswer }}<br>
+                                <strong>Explanation:</strong> {{ question.explanation }}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    
+                    <div class="d-grid">
+                        <button type="button" class="btn btn-primary btn-lg" onclick="submitQuiz()">
+                            <i class="fas fa-check me-2"></i>Submit Quiz
+                        </button>
+                    </div>
+                </form>
+                
+                <div id="quizResults" style="display: none;" class="mt-4">
+                    <div class="alert alert-success">
+                        <h5><i class="fas fa-trophy me-2"></i>Quiz Results</h5>
+                        <p id="scoreText" class="mb-0"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Quiz data for JavaScript
+const quizData = {{ quiz|tojson if quiz else '{}' }};
+
+function scrollToQuiz() {
+    document.getElementById('quizSection').scrollIntoView({ 
+        behavior: 'smooth' 
+    });
+}
+
+function submitQuiz() {
+    if (!quizData.questions) return;
+    
+    let score = 0;
+    const totalQuestions = quizData.questions.length;
+    
+    // Check each question
+    for (let i = 0; i < totalQuestions; i++) {
+        const selectedOption = document.querySelector(`input[name="question${i}"]:checked`);
+        const explanation = document.getElementById(`explanation${i}`);
+        
+        if (selectedOption) {
+            const isCorrect = selectedOption.value === quizData.questions[i].correctAnswer;
+            if (isCorrect) {
+                score++;
+                selectedOption.parentElement.classList.add('text-success');
+            } else {
+                selectedOption.parentElement.classList.add('text-danger');
+            }
+        }
+        
+        // Show explanation
+        explanation.style.display = 'block';
+    }
+    
+    // Show results
+    const percentage = Math.round((score / totalQuestions) * 100);
+    document.getElementById('scoreText').innerHTML = 
+        `You scored ${score} out of ${totalQuestions} questions (${percentage}%)`;
+    document.getElementById('quizResults').style.display = 'block';
+    
+    // Disable form
+    document.getElementById('quizForm').style.pointerEvents = 'none';
+    document.getElementById('quizForm').style.opacity = '0.7';
+    
+    // Scroll to results
+    document.getElementById('quizResults').scrollIntoView({ 
+        behavior: 'smooth' 
+    });
+}
+
+function downloadResults() {
+    const analysisText = document.querySelector('.analysis-text').innerText;
+    const filename = '{{ filename }}';
+    
+    const content = `GVM Virtual Mentor - Analysis Results
+    
+Filename: ${filename}
+Date: ${new Date().toLocaleDateString()}
+
+ANALYSIS:
+${analysisText}
+
+Generated by GVM Virtual Mentor
+`;
+    
+    const blob = new Blob([content], { type: 'text/plain' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${filename}_analysis.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.URL.revokeObjectURL(url);
+}
+</script>
+{% endblock %}
